@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Smart Task Manager{% endblock %}
+
+{% block content %}
+<!-- ─── Analytics Summary Cards ──────────────────────────────────── -->
+<section class="analytics-section">
+    <div class="section-header">
+        <span class="section-icon">📊</span>
+        <h2 class="section-title">Analytics Overview</h2>
+    </div>
+    <div class="analytics-grid">
+        <div class="stat-card stat-total">
+            <span class="stat-emoji">📋</span>
+            <div class="stat-number" id="stat-total">{{ analytics.total_tasks }}</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card stat-completed">
+            <span class="stat-emoji">✅</span>
+            <div class="stat-number" id="stat-completed">{{ analytics.completed_tasks }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card stat-pending">
+            <span class="stat-emoji">⏳</span>
+            <div class="stat-number" id="stat-pending">{{ analytics.pending_tasks }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card stat-progress">
+            <span class="stat-emoji">🎯</span>
+            <div class="stat-number" id="stat-percentage">{{ analytics.completion_percentage }}%</div>
+            <div class="stat-label">Completion Rate</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ analytics.completion_percentage }}%"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── Add Task Form ────────────────────────────────────────────── -->
+<section class="add-task-section">
+    <div class="section-header">
+        <span class="section-icon">➕</span>
+        <h2 class="section-title">Add New Task</h2>
+    </div>
+    <form id="addTaskForm" class="task-form">
+        <div class="form-row">
+            <div class="form-group flex-2">
+                <label for="taskTitle">Title</label>
+                <input type="text" id="taskTitle" placeholder="What needs to be done?" required>
+            </div>
+            <div class="form-group flex-1">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                    <option value="Low">🟢 Low</option>
+                    <option value="Medium" selected>🟡 Medium</option>
+                    <option value="High">🔴 High</option>
+                </select>
+            </div>
+            <div class="form-group flex-1">
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus">
+                    <option value="Pending" selected>⏳ Pending</option>
+                    <option value="In Progress">🔄 In Progress</option>
+                    <option value="Completed">✅ Completed</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" rows="2" placeholder="Add details (optional)"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">➕ Add Task</button>
+    </form>
+</section>
+
+<!-- ─── Live Notification Banner ─────────────────────────────────── -->
+<div id="notification" class="notification hidden"></div>
+
+<!-- ─── Task List ────────────────────────────────────────────────── -->
+<section class="task-list-section">
+    <div class="section-header">
+        <span class="section-icon">📝</span>
+        <h2 class="section-title">Your Tasks</h2>
+    </div>
+    <div id="taskList" class="task-list">
+        <p class="loading-text">Loading tasks...</p>
+    </div>
+</section>
+
+<!-- ─── Edit Task Modal ──────────────────────────────────────────── -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeEditModal()"></div>
+    <div class="modal-content">
+        <h3>✏️ Edit Task</h3>
+        <form id="editTaskForm">
+            <input type="hidden" id="editTaskId">
+            <div class="form-group">
+                <label for="editTitle">Title</label>
+                <input type="text" id="editTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="editDescription">Description</label>
+                <textarea id="editDescription" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group flex-1">
+                    <label for="editPriority">Priority</label>
+                    <select id="editPriority">
+                        <option value="Low">🟢 Low</option>
+                        <option value="Medium">🟡 Medium</option>
+                        <option value="High">🔴 High</option>
+                    </select>
+                </div>
+                <div class="form-group flex-1">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus">
+                        <option value="Pending">⏳ Pending</option>
+                        <option value="In Progress">🔄 In Progress</option>
+                        <option value="Completed">✅ Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ─── Delete Confirmation ──────────────────────────────────────── -->
+<div id="deleteConfirm" class="confirm-delete hidden">
+    <div class="modal-overlay" onclick="closeDeleteConfirm()"></div>
+    <div class="confirm-delete-content">
+        <div class="confirm-icon">🗑️</div>
+        <h3>Delete Task?</h3>
+        <p id="deleteTaskName">This action cannot be undone.</p>
+        <div class="confirm-actions">
+            <button class="btn btn-secondary" onclick="closeDeleteConfirm()">Cancel</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
