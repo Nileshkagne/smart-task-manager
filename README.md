@@ -37,7 +37,7 @@ A high-performance, real-time Task Management System built with **Flask**, **Pos
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/smart-task-manager.git
+git clone [https://github.com/yourusername/smart-task-manager.git](https://github.com/Nileshkagne/smart-task-manager.git)
 cd smart-task-manager
 
 # Create a virtual environment
